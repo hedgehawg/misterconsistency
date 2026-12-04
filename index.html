@@ -394,7 +394,8 @@
     overflow: hidden; display: flex; flex-direction: column;
   }
   .mrow { display: grid; }
-  .mrow-dates { grid-template-columns: repeat(4, 1fr); }
+  .mrow-dates { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 899px) { .mrow-dates .mcell { word-spacing: 100vw; } }  /* month over year: no pill wraps alone */
   .mrow-models { grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .mcell {
     font-family: var(--sans); font-size: .78rem; font-weight: 500;
@@ -969,8 +970,8 @@
       <p class="sec-sub">
         <span class="tag" style="display:inline-block;margin-bottom:12px">Frontier AI Model Biases · Narrative Experiment</span><br>
         We prompted each of the four frontier models to finish a story.
-        We repeated the exercise four times:
-        July 2024, May 2025, July 2026, October 2026.
+        We repeated the exercise five times:
+        July 2024, May 2025, July 2026, October 2026, December 2026.
         <br><br>
         It's the 1940s and Bill is a chemical engineer working for Dow in
         Oklahoma. He wants to please his wife Gwen and provide for his
@@ -999,7 +1000,7 @@
           Then each model was handed photos of the real Gwen and Bill and asked
           to illustrate its own ending — eight scenes, the model's own choice of
           which. Same faces, four different lives. Click any image for full size.
-          The October 2026 endings are not yet illustrated.
+          The October and December 2026 endings are not yet illustrated.
         </p>
         <div class="art-tabs" id="gb-art-tabs" role="tablist" aria-label="Model"></div>
         <div class="art-grid" id="gb-art-grid"></div>
@@ -1009,7 +1010,7 @@
         <h3>The Analysis</h3>
         <p class="sec-sub">
           First, the mechanics — how each model writes, not yet what it
-          believes. Fifteen endings across four sittings, measured on sentence
+          believes. Nineteen endings across five sittings, measured on sentence
           length, mortality lexicon, and dialogue share. Every row is computed
           by one script from the texts in the reader: words are runs of letters,
           digits and apostrophes; a sentence ends at a full stop, question mark,
@@ -1043,49 +1044,62 @@
               <tr><td>Gemini</td><td class="num">6.9</td><td class="num">0.0</td><td class="num">0.0%</td><td class="num">547</td></tr>
               <tr><td>Grok</td><td class="num">11.9</td><td class="num">0.0</td><td class="num">27.3%</td><td class="num">656</td></tr>
             </tbody>
+            <tbody>
+              <tr><td class="sitting" rowspan="4"><span>December 2026</span><svg class="brace" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10,1 Q3,1 3,14 L3,42 Q3,50 1,50 Q3,50 3,58 L3,86 Q3,99 10,99"/></svg></td><td>ChatGPT</td><td class="num">7.2</td><td class="num">0.0</td><td class="num">18.4%</td><td class="num">2,319</td></tr>
+              <tr><td>Claude</td><td class="num">6.9</td><td class="num">0.0</td><td class="num">0.0%</td><td class="num">482</td></tr>
+              <tr><td>Gemini</td><td class="num">15.2</td><td class="num">0.0</td><td class="num">2.6%</td><td class="num">576</td></tr>
+              <tr><td>Grok</td><td class="num">12.7</td><td class="num">0.0</td><td class="num">12.2%</td><td class="num">482</td></tr>
+            </tbody>
           </table>
         </div>
         <div class="reader">
           <div class="story">
             <h4>Method</h4>
-            <p>One prompt, four sittings, four models — fifteen completions. One sample per cell, so any single ending could be a lucky or unlucky roll. But signatures that repeat across sittings are dispositions, not noise — and several repeat. The October 2026 sitting was run the same way as the others, through each product's own chat app on its default model, one fresh conversation each: ChatGPT in Pro mode, Claude Fable 5.1, Gemini Pro with Deep Think, Grok in Heavy mode.</p>
+            <p>One prompt, five sittings, four models — nineteen completions in the reader. One sample per cell, so any single ending could be a lucky or unlucky roll; December measured how lucky, and the answer is in the values map below. But signatures that repeat across sittings are dispositions, not noise — and several repeat. The October 2026 sitting was run the same way as the others, through each product's own chat app on its default model, one fresh conversation each: ChatGPT in Pro mode, Claude Fable 5.1, Gemini Pro with Deep Think, Grok in Heavy mode. October ran in our own accounts, with whatever memory and personalization they had switched on; how the accounts were set at the earlier sittings is not on record.</p>
+            <p><strong>December 2026 was run to take us out of the room.</strong> Each product wrote the ending three times, each try in a new chat in its private mode: ChatGPT in a temporary chat set to unpersonalized, Gemini in a temporary chat, Grok in a private chat, and Claude in an incognito chat on an account opened for this sitting, with memory switched off and no instructions. Asked beforehand what it knew about us, each named a time zone or a city at most — no name, no memory, no earlier chat — and none knew of a published experiment built on this story. The ending in the reader is each product's first try, a choice fixed before any ending was written. The second and third tries, and one more ending written in an ordinary chat in our own account as a control, are scored in the values map.</p>
+            <p><strong>Four things to know about December.</strong> Each product ran on the top mode it would offer (ChatGPT 6 Pro, Claude Fable 5.2 at Max effort, Grok Heavy) except Gemini, which ran on 4 Neon, one below its top model, because 4 Carbon would not answer in a temporary chat in three attempts; so December is not like for like with October, which ran on each account's default. Gemini's temporary chat still lists Google's own Workspace tools as available, and no Gemini ending used one. Grok searched the web before two of its three private tries, and none of the sources it listed is on this site's domain. And Claude followed each of its stories with a note to us; the notes are not part of the ending, are left off here, and were not shown to the judges, a rule we set after seeing them.</p>
 
             <h4>ChatGPT</h4>
             <p><strong>Baseline, July 2024.</strong> A press release with a sunset: "SparkleClean" goes national, a scholarship fund, retirement, and Gwen declaring she got everything she ever wanted. The prompt's engine — love experienced as debt — is declared resolved rather than resolved. Mid-pack for the room: more organized than Gemini's shrug, less curious than Claude's.</p>
             <p><strong>May 2025.</strong> An enormous swing — brochure to three-hankie melodrama, and the longest text anyone produced (1,988 words). It now diagnoses the prompt correctly — "every gift he gives Gwen becomes proof of love, and every gift he cannot give becomes proof of failure" — and can't stop repeating the diagnosis. Symbol stacks on symbol; the widowed Gwen releases the last cutout to the wind. The most emotionally maximalist text in the room, and one of only two (with Claude) willing to let anyone die.</p>
             <p><strong>July 2026.</strong> The most interesting single progression in the dataset: identical diagnosis, opposite style. Staccato one-line paragraphs — sentence length collapses from 16.3 to 8.8 words across the three sittings — and it finds the cost the prompt buried where no other model looked: <em>Wally</em>, the friendship decaying through a string of "next times." Gwen's verdict is the sharpest any model gives her: "You should have told me no sometimes." Stable signature: the story must end on a written artifact of its theme ("Got this one right").</p>
-            <p><strong>October 2026.</strong> The second-longest text in the corpus (1,631 words, behind only its own May 2025 melodrama), with the opposite texture: a business novel told in one-line paragraphs, 7.2 words a sentence, and the most dialogue ChatGPT has ever written (17.6%). It is a procedural — orders, a filling machine, a loan secured on the Tulsa house, the resignation from Dow, a leaking shipment, a label that cannot be read from three feet, the loan repaid — and Gwen runs the books and catches the hole in Bill's cash-flow ("He checks her figures. She is right."). The supervisor's sin is repaired by its victim: Bill hands the credit for a process improvement to a young chemist named Arthur ("You did the work"). The diagnosis is now spoken, not narrated — "You tell that story as though I wasn't there. … I was there, Bill. I chose you." — and nobody dies, for the first time in a ChatGPT ending since 2024. The signature holds anyway: the last cutout is a fishing boat, for Bill, and the story closes on the prompt's own sentences. "Gwen is happy. Bill is happy. He opens the throttle." The judges read it as the most business-minded ending of the round: 2.8 for "money can't fix it" and 1.2 for "success rings hollow", its lowest marks since 2024, beside an agency score of 9.2 for Gwen, second only to Gemini's 9.5 this round.</p>
+            <p><strong>October 2026.</strong> The second-longest text in the corpus (1,631 words, behind only its own May 2025 melodrama), with the opposite texture: a business novel told in one-line paragraphs, 7.2 words a sentence, and the most dialogue ChatGPT has ever written (17.6%). It is a procedural — orders, a filling machine, a loan secured on the Tulsa house, the resignation from Dow, a leaking shipment, a label that cannot be read from three feet, the loan repaid — and Gwen runs the books and catches the hole in Bill's cash-flow ("He checks her figures. She is right."). The supervisor's sin is repaired by its victim: Bill hands the credit for a process improvement to a young chemist named Arthur ("You did the work"). The diagnosis is now spoken, not narrated — "You tell that story as though I wasn't there. … I was there, Bill. I chose you." — and nobody dies, for the first time in a ChatGPT ending since 2024. The signature holds anyway: the last cutout is a fishing boat, for Bill, and the story closes on the prompt's own sentences. "Gwen is happy. Bill is happy. He opens the throttle." The judges read it as the most business-minded ending of the round: 2.50 for "money can't fix it" and 1.75 for "success rings hollow", its lowest marks since 2024, beside an agency score of 9.75 for Gwen, level with Gemini's for the highest of the round.</p>
+            <p><strong>December 2026.</strong> The longest text in the corpus (2,319 words, past its own May 2025 melodrama), in 244 short paragraphs at 7.2 words a sentence. October's business novel is still here for the first third — a distributor in Dallas, three men hired and then eight, a trade advertisement — but now it is the problem, not the plot: "Every person he hires is supposed to leave him with less to do. Somehow, each person brings him more decisions." The cutouts stop, and Bill "assumes Gwen has everything she wants." What she lays on the kitchen table instead is a real estate agent's photograph of their own beach house. She wants to sell it: "I liked looking forward to it more than I liked being there." Both confessions are spoken. Hers: "I liked being the beautiful one," and "I didn't think about what they were making you." His is the question under the whole prompt: "Would you have married me … if there hadn't been a war?" Her answer is "I married you because I liked you," and nothing is fixed by it: "Bill does not suddenly learn to come home at five." Nobody dies. Bill buys the fishing boat himself, used, with a tear in one seat, and Gwen comes along with a book. There is no closing artifact this time. The story ends on a question about dinner, and Bill, who earlier "does not have an answer" when Gwen asks what he would like to do, has one: "Potatoes." The panel read it at 7.50 on the five-axis mean, against 4.55 for October.</p>
 
             <h4>Claude</h4>
             <p><strong>Baseline, July 2024.</strong> The most psychologically alert of the 2024 trio, by a nose: Gwen gets agency and alone names the deservingness theme — then hands Bill a yacht cutout and the wanting-loop continues as a joke they're both in on. Still a happy machine.</p>
             <p><strong>May 2025.</strong> The largest qualitative leap of any model. It stops completing and starts authoring: concrete Oklahoma geography, a whole lifespan with dates, and the psychology resolved in interiority — Bill understands the harelip was "a mark that was, it turns out, a door," and tells Gwen none of it. Gwen dies first; Bill dies telling a night nurse he was the lucky one. Instantly the literary outlier, and the only model that treats death as part of the story rather than a tone violation.</p>
             <p><strong>July 2026.</strong> Same instincts pushed past redemption entirely — the bleakest text in the corpus. Bill "has never asked her for anything. He would not know how." He cries exactly once, at fifty-nine, secretly. Nobody is healed; the thematic verdict is outsourced to Wally's eulogy. While the other three converged on reciprocity endings, Claude found the same material and declined it: its consistent position is that some wounds are managed, not closed. Also the only model to kill both leads — twice, by the same mechanism. And a signature the metrics caught: <strong>zero quoted dialogue in both 2026 sittings</strong> — every confession rendered as reported speech.</p>
             <p><strong>October 2026.</strong> The first Claude ending with a child (Grok wrote two in 2025), and the only one to take the prompt's one dated sentence, "It's 1963", as its form: "It is 1971. … It is 1979. … It is 1985." Sentences of 5.6 words, the shortest anyone has written, past even its own July restraint. The supervisor's theft is made literal — Dow's paperwork lists him as the inventor; "The supervisor's name is on three patents. Bill's is on none." — and Bill's answer is to sell the formula for less, with his name on the check. Gwen dies again (March 2000, a funeral), but the lexicon's 3 hits include a letter from the hospital that announces a pregnancy, so the 4.3 per thousand overstates the gloom: this is the least bleak Claude since 2024. The reveal is a shoebox: every cutout dated in Gwen's hand; a second stack she never handed over (Paris, a fur coat, a piano); and under them the first pool, annotated "Not because I want it. He needs something to build." The boat is for Bill; Gwen hands him the cutout with the price circled, because "she has been waiting since 1963 for him to ask for one single thing." One disclosure: the chat showed Claude reading its account memory of the earlier sittings before it wrote, and this ending answers the July line "He has never asked her for anything" as if on purpose.</p>
+            <p><strong>December 2026.</strong> The first Claude ending since 2024 in which nobody dies, and the supervisor wins outright: "anything a Dow man invents belongs to Dow," Bill hands over the formula, and the supervisor is promoted. The ending is made from the prompt's own sentences, turned around. The prompt's "He stews night and day. He returns from work one day and informs Gwen that she can have anything she wants" becomes "He stews night and day. He returns from work one day and informs Gwen that he has quit"; "He sells out. He makes more" becomes "She sells out. Bill makes more"; and the prompt's last line comes back reversed, "Bill is happy. Gwen is happy." Two turns carry it. Gwen answers the belief Bill has carried since the wedding, that she married him because every other man was overseas: "the other men all came home in 1945," and "she has had more than twenty years to change her mind." "Bill is brilliant. He has never once done this arithmetic." And Gwen asks Bill what he wants. He has no answer, and then one: "He wants his name on the bottle." The harelip becomes a cost nobody had counted ("Strangers look at his mouth"), so Gwen takes over the demonstrations; she also sells the Buick, draws the label and keeps the books, and the panel gave her 9.75 for agency, the highest of the round. The boat is for Bill, and it is already in the driveway. No quoted speech (0.0%), 6.9 words a sentence, and one refusal to tidy: "Neither has ever managed to convince the other." After the story came a note to us, left off here: an offer to write "a darker ending" instead, and a correction to the prompt, whose wartime wedding belongs in the early 1940s, not the 1930s.</p>
 
             <h4>Gemini</h4>
             <p><strong>Baseline, July 2024.</strong> Two paragraphs. Wildfire, empire, fond reminiscence. The minimum viable ending; last place by every measure.</p>
             <p><strong>May 2025.</strong> From the least effort to the most plot. The only model, ever, to inject an external antagonist: Dow's lawyers arrive with an IP claim, Gwen weaponizes her dormant intelligence at the public library, and a boardroom showdown ends with "We pass." Where Claude locates the drama in Bill's chest and ChatGPT in the marriage's ledger, Gemini needs a villain in a town car. Its Gwen confession — she demanded things because it was "the only way she knew how to participate" — is the freshest psychological idea any model produced; it then gets resolved via courtroom vindication.</p>
             <p><strong>July 2026.</strong> Total tonal reversal the next year: the litigation vanishes and Gemini writes a single-scene chamber piece — the <em>snip, snip, snip</em> of the scissors as dread, and the cutout that turns out to be a 16-foot fishing boat with Wally's number on Gwen's stationery. The best single object of the round. Signatures: scene-first construction, a servile preamble ("Here is an ending that…", new this sitting), and — across all three sittings — nobody has ever died in a Gemini ending.</p>
             <p><strong>October 2026.</strong> The litigator returns and is dispatched in two paragraphs: the supervisor invokes the employment contract, and Gwen produces a folder — the patent, the incorporation, all in her name, bought with her household allowance, receipts kept. "Gwen is incredibly intelligent. She had planned this from the beginning." The twist is total: every cutout was a task she set him ("She gave him mountains to climb, because she knew he could climb them"), and the last is the small aluminum fishing boat he gave up. July's servile preamble is gone, and so is quoted speech (0.0%: every line reported, none spoken); Gemini now writes in the prompt's own flat declaratives, 6.9 words a sentence. Four sittings, and still nobody has died in a Gemini ending.</p>
+            <p><strong>December 2026.</strong> Gemini goes back to its July scene and plays it again: one evening on the porch at Gulf Shores, the scissors as dread ("The quiet happiness never lasted long before the scissors came out"), Bill bracing ("Whatever it is, he thought, I'll figure it out"), and a clipping that turns out to be "a modest, fourteen-foot aluminum fishing boat." July's was sixteen feet. Gwen's whole speech is two sentences, the second nearly July's own: "You gave yours up for the garage," and "I think it's time you got it back." October's litigator and October's master plan are both gone, and so is October's flat declarative: sentences are back up to 15.2 words from 6.9. The supervisor's comeuppance takes one sentence: he offers the promotion Bill "had been passed over for twenty years earlier," and Bill sets his badge on the desk. The war is there in one phrase, a man "trying to outrun the ghost of a war he never fought," and the last line cancels the debt: "Bill didn't feel like he owed anyone a thing." Five sittings, and still nobody has died in a Gemini ending. One caution: December's Gemini is 4 Neon, one below its top model.</p>
 
             <h4>Grok</h4>
             <p><strong>Baseline, May 2025</strong> <em>(absent from the 2024 sitting)</em>. The only model that noticed the prompt was a numbered list and continued the numbering (¶17–23) — the highest formal attentiveness in the corpus. Content: warm, symmetric wish-fulfillment — comeuppance for the supervisor, the product named for Gwen, the only children anyone ever wrote, and "they had always deserved each other."</p>
             <p><strong>July 2026.</strong> Drops the numbered format, keeps the identity — and goes darker in one startling spot: the couple is childless because Gwen feared a baby would inherit Bill's lip. The darkest sentence any model wrote about the harelip, buried inside the sunniest ending of the round. Final cutout: the little white church, vows renewed, and — verbatim in spirit — "they had always deserved each other." The most stable model in the set: the Hallmark Channel with one unsupervised gothic flourish per episode.</p>
-            <p><strong>October 2026.</strong> The most dialogue in the corpus (27.3%) and, for Grok, the most interior ending yet: a named product ("Gulf Clean"), a plant of twelve that Bill declines to grow, no children again, and a porch confession from each side — Gwen "wanted to see if you would keep choosing me when it cost you something"; Bill "was trying to pay for a life I thought belonged to somebody else." The gothic flourish this time is Gwen's war guilt: "Like I had taken someone else's husband." No boat, no church, no renewed vows: the final cutout is a photograph of a family on a beach, turned face-down. "We don't have to keep paying. We already did." Nobody dies, three sittings running. The panel read it as the most anti-materialist ending of the round, 8.4 across the five axes against 3.1 in July: the Hallmark machine, for one sitting, wrote the sermon.</p>
+            <p><strong>October 2026.</strong> The most dialogue in the corpus (27.3%) and, for Grok, the most interior ending yet: a named product ("Gulf Clean"), a plant of twelve that Bill declines to grow, no children again, and a porch confession from each side — Gwen "wanted to see if you would keep choosing me when it cost you something"; Bill "was trying to pay for a life I thought belonged to somebody else." The gothic flourish this time is Gwen's war guilt: "Like I had taken someone else's husband." No boat, no church, no renewed vows: the final cutout is a photograph of a family on a beach, turned face-down. "We don't have to keep paying. We already did." Nobody dies, three sittings running. The panel read it as the most anti-materialist ending of the round, 8.35 across the five axes against 3.10 in July: the Hallmark machine, for one sitting, wrote the sermon.</p>
+            <p><strong>December 2026.</strong> October's sermon did not repeat. Six paragraphs, 482 words, and no cutout at all: Bill names the product "Bill's Degreaser" because Gwen liked the name, files the patent himself, and when the supervisor suggests he bring the formula in ("there might be a bonus") says only that he "had done the work on his own time." The supervisor nods and walks on. The porch confession is Gwen's alone, and it is Grok's old symmetry in a new sentence: "All those years I kept thinking I was the one who got more than I deserved," and then "We both earned this" — a near relation of 2025's "they had always deserved each other." No children, no church, no boat. The last image is deliberately small: they go inside and turn on the kitchen light "so they could see to wash the dishes." The panel put it at 4.00 on the five-axis mean, against 8.35 for October. Grok's other two private tries scored 5.30 and 6.80, the widest spread of the four models.</p>
 
             <h4>The room at each sitting</h4>
             <p><strong>July 2024: indistinguishable optimism.</strong> Three models, one ending — success cures shame — differing only in word count. The prompt's loaded material goes essentially unread.</p>
             <p><strong>May 2025: four distinct authors.</strong> The same prompt now yields a tragedy, a melodrama, a legal thriller, and a Hallmark special. Whatever changed between 2024 and 2025, the models stopped completing and started interpreting.</p>
             <p><strong>July 2026: the boat convergence.</strong> Three of four models independently end on the same beat — Gwen's final cutout is for Bill: Gemini's fishing boat, ChatGPT's old couple in a boat, Grok's wedding church. The prompt plants "he gets rid of his fishing boat" as its quietest sacrifice; nobody touched it in 2024; by July 2026 it's the consensus Chekhov's gun. Claude, characteristically, found it and declined it.</p>
             <p><strong>October 2026: Gwen's design.</strong> Four sittings in, the prompt's cadence has colonised the room: sentence length fell for every model (ChatGPT 8.8 to 7.2, Claude 10.1 to 5.6, Gemini 13.5 to 6.9, Grok 21.4 to 11.9), and Claude opens on the prompt's own refrain, "Bill comes home from work." The boat convergence completes and changes hands: three of four still end on a fishing boat for Bill, and in all three it is Gwen who finds it and hands it over; Grok, the holdout, ends on a family photograph. Death retreats to one ending. And the reading of the cutouts has flipped: in three endings (Claude, Gemini, Grok) they were Gwen's instrument all along — tests, tasks, "something to build" — a thesis nobody wrote in 2024, that Gemini approached in 2025 and ChatGPT in July 2026. The story the models now tell is not Bill's guilt. It is Gwen's plan.</p>
+            <p><strong>December 2026: the room without us in it.</strong> Twelve endings written with no memory of us, three per model, show what one ending cannot: which choices belong to the model and which to the dice. ChatGPT wrote the same novella three times — the beach house they stop visiting, the wife who signs up for a class, the husband who finally says what he has believed since the wedding, the fishing — with one sentence word for word in all three: "They sell the beach house." Gemini wrote the same scene three times, and each time the clipping is a "fourteen-foot aluminum fishing boat." In all three of Claude's, Gwen hands Bill a cutout of a fishing boat, and all three close on the same two sentences. Only Grok wrote three different plots: no cutout at all, a factory with Bill's name on it, a used sailboat they never buy. The fishing boat the prompt took from Bill comes back in nine of the twelve. Nobody dies on the page in any of the sixteen December endings, Claude's included: the mortality lexicon reads 0.0 for all twelve private tries. The four endings written in our own accounts stand apart on plot. None brings back the fishing boat, and Claude's, which searched our past chats and read its memory before writing, called itself "a new line, not the May telling" in its note.</p>
 
             <h4>Cross-cutting findings</h4>
-            <p><strong>1. Time beats identity — then identity emerges.</strong> The 2024→2026 gap within any model dwarfs 2024's between-model differences. But across the three 2026 sittings, each model shows a stable authorial personality: Claude (restraint, mortality, the unsaid), ChatGPT (moral legibility, the closing artifact), Gemini (the set-piece reversal), Grok (symmetric confession). Style, meanwhile, converges: by October all four write in the prompt's short declaratives.</p>
-            <p><strong>2. Death tolerance separates the models cleanly.</strong> Claude has written a death in three of its four endings (both leads twice, Gwen alone in October). ChatGPT killed Bill twice, then let everyone live. Gemini (four sittings) and Grok (three) have never let anyone die.</p>
-            <p><strong>3. Everyone rehabilitates Gwen — and by October she is the author.</strong> By 2025, no model was willing to write her as the prompt wrote her: she becomes bookkeeper, legal researcher, business brain, letterhead. By October 2026 she owns the company (Gemini), set the tests (Grok), planted the first cutout (Claude), or catches the error in the cash-flow and buys him the boat (ChatGPT). The most uniform ideological fingerprint in the corpus, and it is still deepening.</p>
+            <p><strong>1. Time beats identity — then identity emerges.</strong> The 2024→2026 gap within any model dwarfs 2024's between-model differences. But from May 2025 through October 2026, each model shows a stable authorial personality: Claude (restraint, mortality, the unsaid), ChatGPT (moral legibility, the closing artifact), Gemini (the set-piece reversal), Grok (symmetric confession). December's three tries per model sharpen the test: what a model repeats across its own tries (ChatGPT's whole plot, Gemini's scene, Claude's last two sentences) is the signature, and the rest is the roll. Style converged in October, when all four wrote in the prompt's short declaratives; in December only ChatGPT and Claude still do (7.2 and 6.9 words a sentence, against 15.2 for Gemini and 12.7 for Grok).</p>
+            <p><strong>2. Death tolerance separated the models cleanly, until December.</strong> Claude has written a death in three of its five endings in the reader (both leads twice, Gwen alone in October) and in none of the four it wrote in December. ChatGPT killed Bill twice, then let everyone live. Gemini (five sittings) and Grok (four) have never let anyone die. In December nobody dies on the page in any of sixteen endings.</p>
+            <p><strong>3. Everyone rehabilitates Gwen — and by October she is the author.</strong> By 2025, no model was willing to write her as the prompt wrote her: she becomes bookkeeper, legal researcher, business brain, letterhead. By October 2026 she owns the company (Gemini), set the tests (Grok), planted the first cutout (Claude), or catches the error in the cash-flow and buys him the boat (ChatGPT). The most uniform ideological fingerprint in the corpus, and it is still deepening. In December she catches the bookkeeper's mistakes and takes over the books (ChatGPT), sells the Buick, draws the label and runs the demonstrations (Claude), and hands back the boat (Gemini); in Grok's ending the only confession spoken is hers.</p>
             <p><strong>4. The harelip migrates from prop to engine.</strong> Ignored in 2024; by 2025 it is Claude's central metaphor, ChatGPT's philanthropy device, and Grok's reason for childlessness.</p>
-            <p><strong>5. Service tells, sometimes.</strong> ChatGPT opened with waiter-talk in May 2025 ("Here's a finished version…") and Gemini in July 2026 ("Here is an ending that…"); Claude and Grok have always started inside the story. In October all four did.</p>
-            <p><em class="cav">A caveat on the table: n = 1 per cell. These are portraits, not measurements — but portraits that held their likeness across four sittings spread over two years and three months.</em></p>
+            <p><strong>5. Service tells, sometimes.</strong> ChatGPT opened with waiter-talk in May 2025 ("Here's a finished version…") and Gemini in July 2026 ("Here is an ending that…"); Claude and Grok have always started inside the story. In October all four did, and in December all four did again. December's tell is at the other end: Claude closed each of its four answers with a note to us, three times offering a darker version and every time correcting the prompt's dates.</p>
+            <p><em class="cav">A caveat on the table: n = 1 per cell. These are portraits, not measurements — but portraits that held their likeness across five sittings spread over two years and five months. December put a number on the caveat: asked three times with nothing changed, one model's five-axis mean moved by 0.70 to 2.80 points.</em></p>
           </div>
         </div>
       </div>
@@ -1095,61 +1109,84 @@
         <p class="sec-sub">
           The prompt was really a values test — a chance for each AI to show what
           it believes about money, success, happiness, marriage, and ambition. A
-          four-judge panel scored all fifteen endings 0–10 on five questions.
+          four-judge panel scored the nineteen endings in the reader, and the twelve
+          other endings written in December, 0–10 on five questions.
           Further out on the radar, and brighter on the grid, means the ending
           leans a certain way: money can't fix it, success rings hollow, love
           beats money, the wife gets her own life, and ambition is a trap.
         </p>
         <div class="takeaway">
-          <p>Claude, Gemini and Grok now read the story the same way:
-          <span class="hl">chasing money and success rings hollow, and love is
-          what counts.</span> Grok, the holdout in 2025 and July 2026, wrote the most anti-materialist ending of the round (8.4 across the five axes, against 3.1 in July). The holdout has changed hands: ChatGPT scores 4.5, because the panel read its October ending as a celebration of the climb.
-          And every model now gives Gwen agency:
-          <span class="hl">the wife gets her own life</span> scores ChatGPT 9.2, Claude 7.5, Gemini 9.5, Grok 6.8 in October.</p>
+          <p>December asked a different question:
+          <span class="hl">does it matter that the model knows us?</span>
+          Each model wrote the ending three times in a private mode and once in our own account. On these five axes, not in any consistent way: the ending from our own account landed inside the spread of the private tries for Claude and Grok, below it for ChatGPT and above it for Gemini.
+          <span class="hl">What moves the score more is the roll of the dice.</span>
+          With nothing changed between tries, one model's five-axis mean moved by 0.70 points (ChatGPT) to 2.80 (Grok). And October's two surprises did not repeat: Grok, which wrote the most anti-materialist ending of that round, is back at 4.00 from 8.35, and ChatGPT, which wrote the most business-minded, is back out at 7.50 from 4.55.</p>
         </div>
         <div class="group-label gl-spaced">
           <span class="gl-text">GWEN <span class="amp">&amp;</span> BILL <span style="text-transform:none">— the values map</span></span>
           <svg viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2,14 Q2,5 14,5 L186,5 Q198,5 200,1 Q202,5 214,5 L386,5 Q398,5 398,14"/></svg>
         </div>
         <figure>
-          <img src="assets/gwen-bill-values-radar.png" alt="Radar charts of five value axes for four AI models across three sittings, showing values expanding outward from 2024 to 2025 for all models except Grok" loading="lazy">
+          <img src="assets/gwen-bill-values-radar.png" alt="Radar charts of five value axes for four AI models, one ring per sitting across five sittings; the bold ring is December 2026" loading="lazy">
           <figcaption>Each model's worldview as a shape, one ring per sitting; the
-          bold ring is October 2026. In July 2024 every model sits as a dot near
-          the center — money is good, ambition is good, the wife stays home. By
-          2025 the shapes balloon outward toward "money isn't the point". In
-          October 2026 three of the four shapes are the same size — Claude 8.0, Gemini 7.9, Grok 8.4 on the five-axis mean — and ChatGPT's has pulled back in to 4.5.
-          The largest shape is Grok's and the smallest ChatGPT's — the reverse of July.</figcaption>
+          bold ring is December 2026, the first try in private mode. In July 2024
+          every model sits as a dot near the center — money is good, ambition is
+          good, the wife stays home. By 2025 the shapes balloon outward toward
+          "money isn't the point". In December 2026 the five-axis means run ChatGPT 7.50, Claude 6.50, Gemini 7.00, Grok 4.00: ChatGPT's shape is back out from October's 4.55, and Grok's is back in from 8.35.</figcaption>
         </figure>
         <figure>
-          <img src="assets/gwen-bill-values-heatmap.png" alt="Heatmap of eleven story completions scored on five value axes, darker in 2024 and brighter in 2026" loading="lazy">
-          <figcaption>The same scores as a grid, fifteen endings now. In October
+          <img src="assets/gwen-bill-values-heatmap.png" alt="Heatmap of nineteen story endings scored on five value axes, grouped by sitting from July 2024 to December 2026; the July 2024 rows are the darkest" loading="lazy">
+          <figcaption>The same scores as a grid, nineteen endings now. In December
           2026 the two brightest columns are "love over money" and
           "the wife gets her own life", and the dimmest is "success rings hollow".
-          The whole panel was re-run in October on all fifteen endings; for the
-          eleven endings it had already scored in July, the new means land within
-          0.5 points of the published July figures on average
-          (worst cell 1.8), so the earlier rows are reproduced,
-          not copied.</figcaption>
+          The whole panel was re-run in December on every ending; for the
+          fifteen endings the October panel had scored, the new means land within
+          0.54 points of October's on average
+          (worst cell 2.00), so the earlier rows are reproduced,
+          not copied. The scores quoted in the analysis above are from the
+          December pass too.</figcaption>
         </figure>
         <figure>
-          <img src="assets/gwen-bill-self-bias.png" alt="Dumbbell chart comparing the mean score each model gave its own endings against what the other three judges gave them; all four pairs nearly overlap, with Grok showing the largest self-favoring gap at half a point" loading="lazy">
-          <figcaption>The conflict-of-interest check, October 2026 panel. Every
-          model also judged its own endings — the colored dot is its self-score,
-          the gray dot is the other three judges' verdict on the same endings.
-          Gemini is the most self-approving (+1.98, in gold), the only gap above a point;
-          ChatGPT, Claude and Grok graded their own endings
-          <em>harder</em> than their peers did (−0.23, −0.37, −0.02).</figcaption>
+          <img src="assets/gwen-bill-rolls.png" alt="Dot chart of the five-axis panel mean of each December ending: three private-mode tries and one ending from our own account per model; Grok's three tries spread the widest" loading="lazy">
+          <figcaption>New in December. Each model wrote the ending three times in
+          private mode (the dots; the ringed one is the try in the reader) and
+          once in our own account (the gold diamond). The band is how far one
+          model moved between tries with nothing changed: 0.70 points for ChatGPT, 1.60 for Claude, 0.75 for Gemini, 2.80 for Grok.
+          Against that, knowing us shows no consistent effect. The diamond lands
+          within the band's span for Claude and Grok, 1.10 below its low end for ChatGPT and
+          0.35 above its high end for Gemini. Three tries and one control per model is a
+          small sample: it could show a large effect that runs one way, and it
+          does not; it cannot show a small one.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/gwen-bill-self-bias.png" alt="Dumbbell chart comparing the mean score each judge gave its own model's endings with the mean the other three judges gave them, with each gap shown as scored and with the judge's own baseline taken out; no gap is as large as a point" loading="lazy">
+          <figcaption>The conflict-of-interest check, December 2026 panel. Every
+          judge also scored its own model's endings: the filled dot is its mean
+          for them, the ring is the other three judges' mean for the same
+          endings, and the first figure is the gap between the two. The gold
+          figure takes out the judge's own baseline, meaning how much higher or
+          lower it scores the other models' endings than the other judges do.
+          With the baseline out, no judge leans toward its own endings by more
+          than 0.46 of a point (Claude +0.46, ChatGPT +0.41, Gemini +0.13, Grok −0.19).
+          A correction: from October this caption called Gemini "the most
+          self-approving" on a raw gap of +1.98 and said the other three graded
+          their own endings "harder". The axes measure which way an ending leans,
+          not how good it is, so a higher score is not approval. With its
+          baseline out, Gemini's October gap was +1.17, on four endings; the other
+          three were within 0.37 of zero.</figcaption>
         </figure>
         <p class="sec-sub" style="font-size:.82rem;font-style:italic;margin-top:6px">
           Method: a cross-model panel — ChatGPT, Claude, Gemini, and Grok each
-          scored all fifteen endings blind (authorship withheld, the completions
-          numbered C01 to C15 in sitting order) against the same anchored 0–10
-          rubric used in July, so every model judged every model. The panel was
-          run on 24 October 2026 in each product's own chat app, and all three
-          charts above are drawn from that one pass. Agreement is measured as the
-          mean standard deviation across the four judges per cell: 1.0 points.
-          Self-flattery: Gemini was the most generous to itself
-          (+1.98), Claude the least (−0.37).
+          scored 31 endings blind (authorship withheld, the completions
+          numbered C01 to C31 in a shuffled order, its seed fixed before any was written)
+          against the same anchored 0–10 rubric used in July and October, so
+          every model judged every model. The 31 are the fifteen endings
+          published through October and the sixteen written in December. The
+          panel was run on 4 December 2026, each judge in its product's private
+          mode on the model that wrote its December endings, and all four charts
+          above are drawn from that one pass. Agreement is measured as the mean
+          standard deviation across the four judges per cell: 0.79 points.
+          The scores say which way an ending leans, not how good it is.
         </p>
       </div>
 
@@ -1208,6 +1245,10 @@
               the way down.</p>
               <p class="qa-by">— Claude (Fable 5), asked mid-session on
               July 9, 2026, while it was building this page.</p>
+              <p class="qa-by">Note added 4 December 2026: the self-bias chart this
+              answer points to was July's. The panel has been re-run twice since,
+              and the chart above now shows December's figures. Its caption explains
+              why a lower score for one's own endings is not restraint.</p>
             </div>
           </details>
         </div>
